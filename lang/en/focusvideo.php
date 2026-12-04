@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['copied'] = 'Link copied';
+$string['copylink'] = 'Copy link to this moment';
 $string['completiondetail:percent'] = 'Watch at least {$a}% of the video';
 $string['completionpercent'] = 'Percent of the video watched';
 $string['completionpercentrange'] = 'Enter a percent between 1 and 100.';
@@ -49,6 +51,9 @@ $string['privacy:metadata:focusvideo_progress:segments'] = 'Parts of the video w
 $string['privacy:metadata:focusvideo_progress:timemodified'] = 'When the progress was last saved.';
 $string['privacy:metadata:focusvideo_progress:userid'] = 'The user.';
 $string['privacy:metadata:focusvideo_progress:watched'] = 'Seconds of the video watched.';
+$string['skipback'] = 'Back 15 seconds';
+$string['skipforward'] = 'Forward 15 seconds';
+$string['theater'] = 'Theater mode';
 $string['transcription'] = 'Transcription';
 $string['watched'] = 'Watched';
 $string['watchedpercent'] = '{$a}% watched';

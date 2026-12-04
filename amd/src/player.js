@@ -22,7 +22,8 @@
  */
 
 import Ajax from 'core/ajax';
-import {get_string as getString} from 'core/str';
+import {get_string as getString, get_strings as getStrings} from 'core/str';
+import {install as installFeatures} from 'mod_focusvideo/features';
 import Tracker from 'mod_focusvideo/tracker';
 
 const RATES = [1, 1.25, 1.5, 1.75, 2];
@@ -86,7 +87,7 @@ export const init = async(config) => {
         fluid: true,
         playbackRates: RATES,
         controlBar: {
-            skipButtons: {forward: 15, backward: 15},
+            // Video.js only draws skip buttons for 5, 10 and 30 s: the 15 s ones are added in features.js.
             pictureInPictureToggle: true,
         },
     });
@@ -124,6 +125,10 @@ export const init = async(config) => {
         ['loadedmetadata', 'durationchange', 'canplay'].forEach((type) => media.addEventListener(type, seekToStart));
     }
     player.ready(seekToStart);
+
+    const keys = ['theater', 'copylink', 'copied', 'skipback', 'skipforward'];
+    const labels = await getStrings(keys.map((key) => ({key, component: 'mod_focusvideo'})));
+    installFeatures(videojs, player, config, Object.fromEntries(keys.map((key, i) => [key, labels[i]])));
 
     const percentLabel = document.querySelector('[data-region="focusvideo-percent"]');
     const percentBar = document.querySelector('[data-region="focusvideo-progress"] .progress-bar');
