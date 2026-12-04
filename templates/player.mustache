@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_focusvideo/player
+
+    The video (Video.js from media_videojs), watched percentage and transcription.
+
+    Example context (json):
+    {
+        "playerid": "focusvideo-player-1",
+        "hasvideo": true,
+        "videourl": "https://example.com/pluginfile.php/1/mod_focusvideo/video/0/video.mp4",
+        "videotype": "video/mp4",
+        "hascaptions": true,
+        "captionsurl": "https://example.com/pluginfile.php/1/mod_focusvideo/captions/0/video.en.srt",
+        "hastranscription": true,
+        "transcription": "Hello.",
+        "percent": 40
+    }
+}}
+<div class="focusvideo">
+    {{#hasvideo}}
+    <div class="focusvideo-stage">
+        <video id="{{playerid}}" class="video-js vjs-big-play-centered vjs-fluid" controls preload="metadata" playsinline>
+            <source src="{{videourl}}" type="{{videotype}}">
+            {{#hascaptions}}
+            <track kind="captions" src="{{captionsurl}}" srclang="en" label="English" default>
+            {{/hascaptions}}
+        </video>
+    </div>
+    <div class="focusvideo-progress" data-region="focusvideo-progress">
+        <div class="progress" role="progressbar" aria-label="{{#str}}watched, focusvideo{{/str}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{percent}}">
+            <div class="progress-bar" style="width: {{percent}}%"></div>
+        </div>
+        <span class="focusvideo-percent" data-region="focusvideo-percent">{{#str}}watchedpercent, focusvideo, {{percent}}{{/str}}</span>
+    </div>
+    {{/hasvideo}}
+    {{^hasvideo}}
+    <div class="alert alert-warning">{{#str}}novideo, focusvideo{{/str}}</div>
+    {{/hasvideo}}
+    {{#hastranscription}}
+    <details class="focusvideo-transcription">
+        <summary>{{#str}}transcription, focusvideo{{/str}}</summary>
+        <div class="focusvideo-transcription-text">{{transcription}}</div>
+    </details>
+    {{/hastranscription}}
+</div>

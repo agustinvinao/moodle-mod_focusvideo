@@ -1,0 +1,31 @@
+.focusvideo-stage {
+    background: #000;
+}
+
+.focusvideo-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.focusvideo-progress .progress {
+    flex: 1;
+    height: 0.4rem;
+}
+
+.focusvideo-percent {
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.focusvideo-transcription {
+    margin-top: 1rem;
+}
+
+.focusvideo-transcription-text {
+    white-space: pre-wrap;
+    max-height: 24rem;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+}
